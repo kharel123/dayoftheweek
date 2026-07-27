@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Day of the Week</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0f172a;
+            --panel: #111827;
+            --accent: #38bdf8;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #020617, var(--bg));
+            color: var(--text);
+            padding: 24px;
+        }
+
+        .card {
+            width: min(100%, 460px);
+            background: rgba(17, 24, 39, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+            padding: 28px;
+        }
+
+        h1 {
+            margin: 0 0 10px;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        p {
+            margin: 0 0 20px;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            background: #0f172a;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        button {
+            margin-top: 14px;
+            width: 100%;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 10px;
+            background: var(--accent);
+            color: #082f49;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            filter: brightness(1.08);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 14px;
+            background: #0f172a;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            text-align: center;
+            min-height: 60px;
+        }
+
+        .result strong {
+            font-size: 1.4rem;
+            color: var(--accent);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <h1>Find the Day of the Week</h1>
+        <p>Select any date to discover its weekday.</p>
+
+        <label for="dateInput">Pick a date</label>
+        <input type="date" id="dateInput" />
+
+        <button id="checkButton">Check Day</button>
+
+        <div class="result" id="resultBox">Your answer will appear here.</div>
+    </div>
+
+    <script>
+        const dateInput = document.getElementById('dateInput');
+        const checkButton = document.getElementById('checkButton');
+        const resultBox = document.getElementById('resultBox');
+
+        const today = new Date();
+        const defaultValue = today.toISOString().split('T')[0];
+        dateInput.value = defaultValue;
+
+        function getDayName(dateString) {
+            const [year, month, day] = dateString.split('-').map(Number);
+            const date = new Date(Date.UTC(year, month - 1, day));
+            return date.toLocaleDateString('en-US', {
+                weekday: 'long',
+                timeZone: 'UTC'
+            });
+        }
+
+        function showResult() {
+            const dateValue = dateInput.value;
+            if (!dateValue) {
+                resultBox.innerHTML = '<strong>Please choose a date.</strong>';
+                return;
+            }
+
+            const dayName = getDayName(dateValue);
+            resultBox.innerHTML = `<strong>${dayName}</strong><br />for ${dateValue}`;
+        }
+
+        checkButton.addEventListener('click', showResult);
+        dateInput.addEventListener('change', showResult);
+        showResult();
+    </script>
+</body>
+
+</html>
